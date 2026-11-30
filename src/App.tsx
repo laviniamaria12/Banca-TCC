@@ -1,9 +1,42 @@
+import { useState } from 'react';
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import Navbar from './components/Navbar';
+import Login from './pages/Login';
+import PainelAluno from './pages/PainelAluno';
+import PainelProfessor from './pages/PainelProfessor';
+import PainelCoordenador from './pages/PainelCoordenador';
+import { authService, rotaInicial } from './services/authService';
+import type { PerfilUsuario, UsuarioLogado } from './models/Usuario';
+
 function App() {
+  const navigate = useNavigate();
+  const [usuario, setUsuario] = useState<UsuarioLogado | null>(authService.obter());
+
+  function sair() {
+    authService.sair();
+    setUsuario(null);
+    navigate('/login');
+  }
+
+  function protegida(perfil: PerfilUsuario, pagina: ReactNode) {
+    if (!usuario) return <Navigate to="/login" replace />;
+    if (usuario.perfil !== perfil) return <Navigate to={rotaInicial(usuario.perfil)} replace />;
+    return pagina;
+  }
+
   return (
-    <div className="container py-5">
-      <h1>BancaTCC</h1>
-    </div>
-  )
+    <>
+      {usuario && <Navbar nome={usuario.nome} perfil={usuario.perfil} onSair={sair} />}
+      <Routes>
+        <Route path="/login" element={<Login onLogin={setUsuario} />} />
+        <Route path="/aluno" element={protegida('ALUNO', usuario && <PainelAluno usuario={usuario} />)} />
+        <Route path="/professor" element={protegida('PROFESSOR', usuario && <PainelProfessor usuario={usuario} />)} />
+        <Route path="/coordenador" element={protegida('COORDENADOR', usuario && <PainelCoordenador usuario={usuario} />)} />
+        <Route path="*" element={<Navigate to={usuario ? rotaInicial(usuario.perfil) : '/login'} replace />} />
+      </Routes>
+    </>
+  );
 }
 
 export default App
