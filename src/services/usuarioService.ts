@@ -1,5 +1,5 @@
 import { request } from './api';
-import type { Usuario, UsuarioLogado } from '../models/Usuario';
+import type { NovoUsuario, Usuario, UsuarioLogado } from '../models/Usuario';
 
 export const usuarioService = {
   listar: () => request<Usuario[]>('/usuarios'),
@@ -12,4 +12,9 @@ export const usuarioService = {
     const { senha: _senha, ...logado } = usuario;
     return logado;
   },
+  criar: (dados: NovoUsuario) =>
+    request<Usuario>('/usuarios', { method: 'POST', body: JSON.stringify(dados) }),
+  atualizar: (id: number, dados: Partial<Usuario>) =>
+    request<Usuario>(`/usuarios/${id}`, { method: 'PATCH', body: JSON.stringify(dados) }),
+  excluir: (id: number) => request<void>(`/usuarios/${id}`, { method: 'DELETE' }),
 };

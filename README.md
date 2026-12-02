@@ -39,3 +39,4 @@ Use dois terminais: `npm run api` sobe a API em `http://localhost:3001` e `npm r
 - [x] RF01 - Login
 - [x] RF02 - Manter salas
 - [x] RF03 - Manter períodos letivos
+- [x] RF04 - Manter professores

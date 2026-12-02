@@ -8,6 +8,7 @@ import PainelAluno from './pages/PainelAluno';
 import PainelProfessor from './pages/PainelProfessor';
 import PainelCoordenador from './pages/PainelCoordenador';
 import Periodos from './pages/Periodos';
+import Professores from './pages/Professores';
 import Salas from './pages/Salas';
 import { authService, rotaInicial } from './services/authService';
 import type { PerfilUsuario, UsuarioLogado } from './models/Usuario';
@@ -36,6 +37,7 @@ function App() {
       <Route path="/coordenador" element={protegida('COORDENADOR', usuario && <PainelCoordenador usuario={usuario} />)} />
       <Route path="/coordenador/salas" element={protegida('COORDENADOR', <Salas />)} />
       <Route path="/coordenador/periodos" element={protegida('COORDENADOR', <Periodos />)} />
+      <Route path="/coordenador/professores" element={protegida('COORDENADOR', <Professores />)} />
       <Route path="*" element={<Navigate to={usuario ? rotaInicial(usuario.perfil) : '/login'} replace />} />
     </Routes>
   );

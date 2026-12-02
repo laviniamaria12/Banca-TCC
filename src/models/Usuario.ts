@@ -10,4 +10,5 @@ export interface Usuario {
   criadoEm: string;
 }
 
+export type NovoUsuario = Omit<Usuario, 'id'>;
 export type UsuarioLogado = Omit<Usuario, 'senha'>;
