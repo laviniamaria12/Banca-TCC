@@ -37,3 +37,4 @@ Use dois terminais: `npm run api` sobe a API em `http://localhost:3001` e `npm r
 ## Requisitos implementados
 
 - [x] RF01 - Login
+- [x] RF02 - Manter salas
