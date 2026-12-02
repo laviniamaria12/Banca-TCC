@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import Navbar from './components/Navbar';
+import Sidebar from './components/Sidebar';
 import Login from './pages/Login';
 import PainelAluno from './pages/PainelAluno';
 import PainelProfessor from './pages/PainelProfessor';
@@ -25,16 +26,29 @@ function App() {
     return pagina;
   }
 
+  const rotas = (
+    <Routes>
+      <Route path="/login" element={<Login onLogin={setUsuario} />} />
+      <Route path="/aluno" element={protegida('ALUNO', usuario && <PainelAluno usuario={usuario} />)} />
+      <Route path="/professor" element={protegida('PROFESSOR', usuario && <PainelProfessor usuario={usuario} />)} />
+      <Route path="/coordenador" element={protegida('COORDENADOR', usuario && <PainelCoordenador usuario={usuario} />)} />
+      <Route path="*" element={<Navigate to={usuario ? rotaInicial(usuario.perfil) : '/login'} replace />} />
+    </Routes>
+  );
+
+  if (!usuario) return rotas;
+
   return (
     <>
-      {usuario && <Navbar nome={usuario.nome} perfil={usuario.perfil} onSair={sair} />}
-      <Routes>
-        <Route path="/login" element={<Login onLogin={setUsuario} />} />
-        <Route path="/aluno" element={protegida('ALUNO', usuario && <PainelAluno usuario={usuario} />)} />
-        <Route path="/professor" element={protegida('PROFESSOR', usuario && <PainelProfessor usuario={usuario} />)} />
-        <Route path="/coordenador" element={protegida('COORDENADOR', usuario && <PainelCoordenador usuario={usuario} />)} />
-        <Route path="*" element={<Navigate to={usuario ? rotaInicial(usuario.perfil) : '/login'} replace />} />
-      </Routes>
+      <Navbar nome={usuario.nome} perfil={usuario.perfil} onSair={sair} />
+      <div className="container-fluid">
+        <div className="row">
+          <aside className="col-md-3 col-lg-2 d-none d-md-block mb-4">
+            <Sidebar perfil={usuario.perfil} />
+          </aside>
+          <main className="col-12 col-md-9 col-lg-10">{rotas}</main>
+        </div>
+      </div>
     </>
   );
 }
