@@ -27,6 +27,7 @@ Use dois terminais: `npm run api` sobe a API em `http://localhost:3001` e `npm r
 |-------------|-------------------------|-------|
 | Aluno       | ana@univ.edu.br         | 123   |
 | Aluno       | bruno@univ.edu.br       | 123   |
+| Aluno       | gabriela@univ.edu.br    | 123   |
 | Professor   | carlos@univ.edu.br      | 123   |
 | Professor   | daniela@univ.edu.br     | 123   |
 | Professor   | eduardo@univ.edu.br     | 123   |
