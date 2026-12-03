@@ -13,6 +13,7 @@ import Orientacoes from './pages/Orientacoes';
 import Periodos from './pages/Periodos';
 import Professores from './pages/Professores';
 import Salas from './pages/Salas';
+import SolicitarBanca from './pages/SolicitarBanca';
 import { authService, rotaInicial } from './services/authService';
 import type { PerfilUsuario, UsuarioLogado } from './models/Usuario';
 
@@ -38,6 +39,7 @@ function App() {
       <Route path="/aluno" element={protegida('ALUNO', usuario && <PainelAluno usuario={usuario} />)} />
       <Route path="/aluno/tcc" element={protegida('ALUNO', usuario && <MeuTcc usuario={usuario} />)} />
       <Route path="/aluno/envio-pdf" element={protegida('ALUNO', usuario && <EnvioPdf usuario={usuario} />)} />
+      <Route path="/aluno/solicitar-banca" element={protegida('ALUNO', usuario && <SolicitarBanca usuario={usuario} />)} />
       <Route path="/professor" element={protegida('PROFESSOR', usuario && <PainelProfessor usuario={usuario} />)} />
       <Route path="/professor/orientacoes" element={protegida('PROFESSOR', usuario && <Orientacoes usuario={usuario} />)} />
       <Route path="/coordenador" element={protegida('COORDENADOR', usuario && <PainelCoordenador usuario={usuario} />)} />

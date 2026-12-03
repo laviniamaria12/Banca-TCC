@@ -1,6 +1,6 @@
 import type { Avaliacao } from './Avaliacao';
 import type { MembroBanca } from './MembroBanca';
-import type { ResultadoBanca } from './Banca';
+import type { Banca, ResultadoBanca } from './Banca';
 
 export const NOTA_MINIMA_APROVACAO = 6;
 
@@ -20,4 +20,24 @@ export function calcularResultado(notaFinal: number, exigeCorrecoes: boolean): R
   if (notaFinal < NOTA_MINIMA_APROVACAO) return 'REPROVADO';
   if (exigeCorrecoes) return 'APROVADO_COM_RESSALVAS';
   return 'APROVADO';
+}
+
+function intervalo(dataHoraInicio: string, duracaoMinutos: number): [number, number] {
+  const inicio = new Date(dataHoraInicio).getTime();
+  return [inicio, inicio + duracaoMinutos * 60000];
+}
+
+export function haConflitoDeSala(
+  salaId: number,
+  dataHoraInicio: string,
+  duracaoMinutos: number,
+  bancas: Banca[],
+  ignorarBancaId?: number
+): boolean {
+  const [inicio, fim] = intervalo(dataHoraInicio, duracaoMinutos);
+  return bancas.some((banca) => {
+    if (banca.id === ignorarBancaId || banca.salaId !== salaId || banca.status === 'CANCELADA') return false;
+    const [outroInicio, outroFim] = intervalo(banca.dataHoraInicio, banca.duracaoMinutos);
+    return inicio < outroFim && outroInicio < fim;
+  });
 }

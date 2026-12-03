@@ -45,3 +45,5 @@ Use dois terminais: `npm run api` sobe a API em `http://localhost:3001` e `npm r
 - [x] RF07 - Validar arquivo
 - [x] RF08 - Histórico de versões
 - [x] RF09 - Aprovar ou rejeitar PDF
+- [x] RF10 - Solicitar banca
+- [x] RF11 - Verificar conflito de sala
