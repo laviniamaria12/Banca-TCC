@@ -44,3 +44,4 @@ Use dois terminais: `npm run api` sobe a API em `http://localhost:3001` e `npm r
 - [x] RF06 - Enviar PDF
 - [x] RF07 - Validar arquivo
 - [x] RF08 - Histórico de versões
+- [x] RF09 - Aprovar ou rejeitar PDF
