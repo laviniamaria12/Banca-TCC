@@ -44,7 +44,7 @@ interface FormBanca {
 
 type ErrosBanca = Partial<Record<keyof FormBanca, string>>;
 
-const statusAtivos: Banca['status'][] = ['SOLICITADA', 'CONFIRMADA', 'REAGENDADA'];
+const statusAtivos: Banca['status'][] = ['SOLICITADA', 'CONFIRMADA', 'REAGENDADA', 'REALIZADA'];
 
 const opcoesModalidade: SelectOption[] = [
   { value: 'PRESENCIAL', label: 'Presencial' },
@@ -221,13 +221,21 @@ export default function SolicitarBanca({ usuario }: SolicitarBancaProps) {
     if (!tcc) return <Alert variant="warning">Cadastre seu TCC em "Meu TCC" antes de solicitar a banca.</Alert>;
     if (bancaAtual) {
       return (
-        <Card title="Banca solicitada">
+        <Card title="Minha banca">
           <p>
             <Badge variant={corDoStatus(bancaAtual.status)}>{bancaAtual.status}</Badge>
           </p>
           <p><strong>Data:</strong> {new Date(bancaAtual.dataHoraInicio).toLocaleString('pt-BR')}</p>
           <p><strong>Duração:</strong> {bancaAtual.duracaoMinutos} minutos</p>
-          <p className="mb-0"><strong>Modalidade:</strong> {bancaAtual.modalidade}</p>
+          <p className={bancaAtual.resultado ? '' : 'mb-0'}><strong>Modalidade:</strong> {bancaAtual.modalidade}</p>
+          {bancaAtual.resultado && (
+            <Alert variant={bancaAtual.resultado === 'REPROVADO' ? 'danger' : 'success'}>
+              <strong>Resultado:</strong> {bancaAtual.resultado} com nota final {bancaAtual.notaFinal?.toFixed(2)}.
+              {bancaAtual.prazoCorrecoes && (
+                <> Envie a versão corrigida até {bancaAtual.prazoCorrecoes.split('-').reverse().join('/')}.</>
+              )}
+            </Alert>
+          )}
         </Card>
       );
     }

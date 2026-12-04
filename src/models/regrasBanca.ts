@@ -4,16 +4,25 @@ import type { Banca, ResultadoBanca } from './Banca';
 
 export const NOTA_MINIMA_APROVACAO = 6;
 
+function avaliacoesDosTitulares(avaliacoes: Avaliacao[], membros: MembroBanca[]): Avaliacao[] {
+  const idsTitulares = new Set(membros.filter((m) => m.papel !== 'SUPLENTE').map((m) => m.id));
+  return avaliacoes.filter((a) => idsTitulares.has(a.membroBancaId));
+}
+
+export function todosTitularesAvaliaram(avaliacoes: Avaliacao[], membros: MembroBanca[]): boolean {
+  const titulares = membros.filter((m) => m.papel !== 'SUPLENTE');
+  return titulares.length > 0 && titulares.every((m) => avaliacoes.some((a) => a.membroBancaId === m.id));
+}
+
 export function calcularNotaFinal(avaliacoes: Avaliacao[], membros: MembroBanca[]): number {
-  const idsTitulares = membros.filter((m) => m.papel !== 'SUPLENTE').map((m) => m.id);
-  const notas = avaliacoes
-    .filter((a) => idsTitulares.includes(a.membroBancaId))
-    .map((a) => a.nota);
-
+  const notas = avaliacoesDosTitulares(avaliacoes, membros).map((a) => a.nota);
   if (notas.length === 0) return 0;
-
   const media = notas.reduce((soma, nota) => soma + nota, 0) / notas.length;
   return Math.round(media * 100) / 100;
+}
+
+export function algumTitularExigeCorrecoes(avaliacoes: Avaliacao[], membros: MembroBanca[]): boolean {
+  return avaliacoesDosTitulares(avaliacoes, membros).some((a) => a.exigeCorrecoes);
 }
 
 export function calcularResultado(notaFinal: number, exigeCorrecoes: boolean): ResultadoBanca {

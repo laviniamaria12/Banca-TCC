@@ -8,6 +8,7 @@ import PainelAluno from './pages/PainelAluno';
 import PainelProfessor from './pages/PainelProfessor';
 import PainelCoordenador from './pages/PainelCoordenador';
 import AgendaBancas from './pages/AgendaBancas';
+import AvaliacaoBanca from './pages/AvaliacaoBanca';
 import EnvioPdf from './pages/EnvioPdf';
 import MeuTcc from './pages/MeuTcc';
 import Orientacoes from './pages/Orientacoes';
@@ -43,6 +44,7 @@ function App() {
       <Route path="/aluno/solicitar-banca" element={protegida('ALUNO', usuario && <SolicitarBanca usuario={usuario} />)} />
       <Route path="/professor" element={protegida('PROFESSOR', usuario && <PainelProfessor usuario={usuario} />)} />
       <Route path="/professor/orientacoes" element={protegida('PROFESSOR', usuario && <Orientacoes usuario={usuario} />)} />
+      <Route path="/professor/avaliacoes" element={protegida('PROFESSOR', usuario && <AvaliacaoBanca usuario={usuario} />)} />
       <Route path="/coordenador" element={protegida('COORDENADOR', usuario && <PainelCoordenador usuario={usuario} />)} />
       <Route path="/coordenador/bancas" element={protegida('COORDENADOR', <AgendaBancas />)} />
       <Route path="/coordenador/salas" element={protegida('COORDENADOR', <Salas />)} />

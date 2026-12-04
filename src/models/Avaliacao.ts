@@ -3,6 +3,7 @@ export interface Avaliacao {
   membroBancaId: number;
   nota: number;
   parecer: string;
+  exigeCorrecoes: boolean;
   registradaEm: string;
 }
 
